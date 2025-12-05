@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* =========================================
+   NŪR - Islamic Web App Design System
+   ========================================= */
+
+/* ---- Custom Properties ---- */
+:root {
+  /* Colors - Premium Emerald & Gold Palette */
+  --background: #f8fafc;
+  /* Slate 50 */
+  --foreground: #0f172a;
+  /* Slate 900 */
+
+  /* Primary - Rich Gold/Amber */
+  --primary-50: #fffbeb;
+  --primary-100: #fef3c7;
+  --primary-200: #fde68a;
+  --primary-300: #fcd34d;
+  --primary-400: #fbbf24;
+  --primary-500: #f59e0b;
+  --primary-600: #d97706;
+  /* Main Gold */
+  --primary-700: #b45309;
+  --primary-800: #92400e;
+  --primary-900: #78350f;
+
+  /* Secondary - Deep Emerald */
+  --secondary-50: #ecfdf5;
+  --secondary-100: #d1fae5;
+  --secondary-200: #a7f3d0;
+  --secondary-300: #6ee7b7;
+  --secondary-400: #34d399;
+  --secondary-500: #10b981;
+  --secondary-600: #059669;
+  /* Main Emerald */
+  --secondary-700: #047857;
+  --secondary-800: #065f46;
+  --secondary-900: #064e3b;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+}
+
+.dark {
+  --background: #020617;
+  /* Slate 950 - Deeper dark */
+  --foreground: #f8fafc;
+  --glass-bg: rgba(2, 6, 23, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Dark mode class-based */
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --glass-bg: rgba(2, 6, 23, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* @theme inline removed */
+
+/* ---- Base Styles ---- */
+* {
+  box-sizing: border-box;
+}
+
+/* ... existing code ... */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Responsive Typography ---- */
+@media (max-width: 640px) {
+  .font-quran {
+    font-size: 1.25rem;
+    line-height: 2;
+  }
+}
+
+/* ---- Print Styles ---- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}

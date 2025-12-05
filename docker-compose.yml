@@ -1,0 +1,51 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: nur
+      POSTGRES_USER: nur
+      POSTGRES_PASSWORD: nurpass
+    ports:
+      - '5432:5432'
+    volumes:
+      - './data/postgres:/var/lib/postgresql/data'
+
+  mongo:
+    image: mongo:6
+    ports:
+      - '27017:27017'
+    volumes:
+      - './data/mongo:/data/db'
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.8.2
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - '9200:9200'
+    volumes:
+      - './data/elastic:/usr/share/elasticsearch/data'
+
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+
+  minio:
+    image: minio/minio:latest
+    environment:
+      MINIO_ROOT_USER: nur
+      MINIO_ROOT_PASSWORD: nurminio123
+    command: server /data --console-address ':9001'
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - './data/minio:/data'
